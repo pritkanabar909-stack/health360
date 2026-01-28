@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HealthVerse Ultimate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Poppins,sans-serif;
+ background:#eef1f7;
+ overflow:hidden;
+}
+body.dark{background:#121212;color:#eee}
+body.dark .card,body.dark .menu,body.dark .header,body.dark .bottom-nav{
+ background:#1e1e1e;color:white
+}
+
+/* SPLASH */
+#splash{
+ position:fixed;inset:0;
+ background:linear-gradient(135deg,#43cea2,#185a9d);
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ color:white;z-index:10;
+ animation:fade 1s ease 3s forwards;
+}
+@keyframes fade{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* HEADER */
+.header{
+ background:linear-gradient(135deg,#667eea,#764ba2);
+ color:white;padding:16px;
+ display:flex;justify-content:space-between;align-items:center
+}
+.header-left{display:flex;gap:10px;align-items:center}
+.header img{width:40px;border-radius:50%}
+
+/* MENU */
+.menu{
+ position:absolute;top:70px;right:15px;
+ background:white;border-radius:14px;
+ box-shadow:0 10px 25px rgba(0,0,0,.15);
+ display:none;overflow:hidden;z-index:5
+}
+.menu div{padding:14px 18px;cursor:pointer}
+.menu div:hover{background:#f2f2f2}
+
+/* SCREENS */
+.screen{
+ position:absolute;top:80px;left:0;
+ width:100%;height:calc(100% - 140px);
+ padding:18px;overflow-y:auto;transition:.4s
+}
+.hide{transform:translateX(100%)}
+.show{transform:translateX(0)}
+
+/* CARD */
+.card{
+ background:white;border-radius:18px;
+ padding:18px;margin-bottom:18px;
+ box-shadow:0 10px 25px rgba(0,0,0,.12)
+}
+
+/* STATS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+/* MEDICINE */
+.med{display:flex;gap:14px}
+.med img{
+ width:90px;height:90px;
+ border-radius:12px;object-fit:cover
+}
+
+/* INPUT / BUTTON */
+input,select{
+ width:100%;padding:10px;
+ border-radius:10px;border:1px solid #ccc;
+ margin-bottom:10px
+}
+button{
+ background:#667eea;color:white;
+ border:none;padding:10px 16px;
+ border-radius:10px;cursor:pointer
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+ position:fixed;bottom:0;left:0;
+ width:100%;background:white;
+ display:flex;justify-content:space-around;
+ padding:10px 0;
+ box-shadow:0 -5px 20px rgba(0,0,0,.1)
+}
+.bottom-nav button{background:none;font-size:20px}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+ <img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png" width="90">
+ <h1>HealthVerse</h1>
+ <p>Complete Health Companion</p>
+</div>
+
+<div class="header">
+ <div class="header-left">
+  <img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png">
+  <h3>HealthVerse</h3>
+ </div>
+ <span style="font-size:22px;cursor:pointer" onclick="toggleMenu()">⋮</span>
+</div>
+
+<div class="menu" id="menu">
+ <div onclick="show('home')">🏠 Home</div>
+ <div onclick="show('medicine')">💊 Medicines</div>
+ <div onclick="show('disease')">🦠 Diseases</div>
+ <div onclick="show('activity')">🏃 Physical Activity</div>
+ <div onclick="toggleDark()">🌙 Dark Mode</div>
+</div>
+
+<!-- HOME -->
+<div class="screen show" id="home">
+ <div class="card">
+  <h3>Welcome 👋</h3>
+  <p>Your smart health guide.</p>
+ </div>
+
+ <!-- 🔥 RESTORED STATS -->
+ <div class="stats">
+  <div class="card"><h3>50+</h3><p>Diseases</p></div>
+  <div class="card"><h3>100+</h3><p>Medicines</p></div>
+  <div class="card"><h3>24/7</h3><p>Guidance</p></div>
+ </div>
+
+ <div class="card">
+  <h3>📊 Daily Health Tracker</h3>
+  <input id="steps" placeholder="Steps Today">
+  <input id="water" placeholder="Water (liters)">
+  <input id="aqi" placeholder="Surrounding AQI">
+  <button onclick="updateHealth()">Update</button>
+  <p id="healthStatus"></p>
+ </div>
+</div>
+
+<!-- MEDICINES -->
+<div class="screen hide" id="medicine">
+ <div class="card"><h3>💊 Medicines</h3></div>
+
+ <div class="card med">
+  <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae">
+  <div>
+   <h4>Paracetamol</h4>
+   <p>Fever & Pain</p>
+   <p>500–650mg</p>
+  </div>
+ </div>
+
+ <div class="card med">
+  <img src="https://images.unsplash.com/photo-1612538498456-e861df91d8c4">
+  <div>
+   <h4>Amoxicillin</h4>
+   <p>Bacterial Infection</p>
+   <p>Prescription</p>
+  </div>
+ </div>
+
+ <div class="card med">
+  <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde">
+  <div>
+   <h4>Omeprazole</h4>
+   <p>Acidity</p>
+   <p>20–40mg</p>
+  </div>
+ </div>
+</div>
+
+<!-- DISEASE -->
+<div class="screen hide" id="disease">
+ <div class="card">
+  <h3>🦠 Select Disease</h3>
+  <select onchange="showDisease(this.value)">
+   <option value="">-- Select --</option>
+   <option value="diabetes">Diabetes</option>
+   <option value="hypertension">Hypertension</option>
+   <option value="asthma">Asthma</option>
+  </select>
+  <div id="diseaseDetails"></div>
+ </div>
+</div>
+
+<!-- PHYSICAL ACTIVITY -->
+<div class="screen hide" id="activity">
+ <div class="card">
+  <h3>🏃 Physical Activity</h3>
+  <p><b>Walking:</b> 30–45 min daily</p>
+  <p><b>Running:</b> ~300 calories / 30 min</p>
+  <p><b>Yoga:</b> Flexibility + mental health</p>
+  <p><b>Strength Training:</b> 3–4x/week</p>
+  <p><b>Expert Tip:</b> Consistency > Intensity</p>
+ </div>
+</div>
+
+<div class="bottom-nav">
+ <button onclick="show('home')">🏠</button>
+ <button onclick="show('medicine')">💊</button>
+ <button onclick="show('disease')">🦠</button>
+ <button onclick="show('activity')">🏃</button>
+</div>
+
+<script>
+const menu=document.getElementById("menu");
+function toggleMenu(){menu.style.display=menu.style.display==="block"?"none":"block"}
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>{s.classList.add('hide');s.classList.remove('show')});
+ document.getElementById(id).classList.remove('hide');
+ document.getElementById(id).classList.add('show');
+ menu.style.display="none";
+}
+function toggleDark(){document.body.classList.toggle("dark")}
+
+const diseases={
+ diabetes:{cause:"Insulin problem",medical:"Insulin, Metformin",physical:"Walking, diet",advice:"Sugar monitor"},
+ hypertension:{cause:"Stress, salt",medical:"BP meds",physical:"Yoga",advice:"BP check"},
+ asthma:{cause:"Allergy",medical:"Inhaler",physical:"Breathing exercise",advice:"Avoid triggers"}
+};
+function showDisease(k){
+ const d=diseases[k];
+ if(!d){diseaseDetails.innerHTML="";return;}
+ diseaseDetails.innerHTML=`
+ <p><b>Cause:</b> ${d.cause}</p>
+ <p><b>Medical:</b> ${d.medical}</p>
+ <p><b>Physical:</b> ${d.physical}</p>
+ <p><b>Advice:</b> ${d.advice}</p>`;
+}
+
+function updateHealth(){
+ const s=+steps.value,w=+water.value,a=+aqi.value;
+ healthStatus.innerText=(s>=7000&&w>=2&&a<=100)?"✅ Healthy Day":"⚠ Improve Lifestyle";
+}
+</script>
+
+</body>
+</html>
